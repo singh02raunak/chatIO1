@@ -1,0 +1,30 @@
+import { FaUserCircle } from 'react-icons/fa';
+import { RiRobot3Fill } from 'react-icons/ri'
+import { MdErrorOutline } from "react-icons/md";
+
+export default function ChatBubble({data}) {
+
+    let aiError = data.error || null;
+
+  return (
+    <div
+        className={`chat_box_container ${data.role === 'user'?'user':'reversed'}`}
+    >
+        <div className='person'>
+            <div className='person_avatar'>
+                {data.role === 'user' &&  <FaUserCircle />}
+                {data.role === 'assistant' && aiError ?
+                    <MdErrorOutline/>:<RiRobot3Fill/>
+                }
+            </div>
+        </div>
+        <div className='chat_box_context'>
+            <div className='chat_box_bubble'>
+                <span
+                    style={aiError ? {background:'red'}:{}}
+                >{data.content}</span>
+            </div>
+        </div>
+    </div>
+  )
+}
